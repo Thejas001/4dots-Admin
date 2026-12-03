@@ -25,7 +25,7 @@ The configuration includes predefined environments:
 ENVIRONMENTS: {
   DEVELOPMENT: 'https://localhost:5001',
   STAGING: 'https://staging.fourdotsapp.azurewebsites.net', 
-  PRODUCTION: 'https://fourdotsapp.azurewebsites.net',
+  PRODUCTION: 'https://fourdotsapp-prod.azurewebsites.net',
 }
 ```
 
