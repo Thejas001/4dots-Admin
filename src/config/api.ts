@@ -1,7 +1,8 @@
 // Global API Configuration
 export const API_CONFIG = {
   // Base URL for the API - change this to switch between environments
-  BASE_URL: 'https://fourdotsapp-prod.azurewebsites.net',
+  // Set NEXT_PUBLIC_API_BASE_URL (e.g. in .env.local) to point at another API; defaults to production.
+  BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || 'https://fourdotsapp-prod.azurewebsites.net',
 
   
   // API endpoints
@@ -20,6 +21,11 @@ export const API_CONFIG = {
     COD_STATUS: '/api/cod/status',
     COD_TOGGLE: '/api/cod/toggle',
     SITE_SETTINGS: '/api/site-settings',
+
+    // Delivery charges (Admin)
+    DELIVERY_CHARGES: '/api/delivery-charges',
+    DELIVERY_CHARGE_DEFAULT: '/api/delivery-charges/default',
+    DELIVERY_CHARGE_PRODUCT: (productId: string | number) => `/api/delivery-charges/products/${productId}`,
     
     // Users
     USER_LIST: '/api/user/admin/list',
@@ -53,6 +59,9 @@ export const {
   COD_STATUS,
   COD_TOGGLE,
   SITE_SETTINGS,
+  DELIVERY_CHARGES,
+  DELIVERY_CHARGE_DEFAULT,
+  DELIVERY_CHARGE_PRODUCT,
   USER_LIST,
   USER_CREATE,
   DOWNLOAD_ORDERITEM_ZIP,

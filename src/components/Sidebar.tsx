@@ -64,6 +64,17 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
       ),
     },
     {
+      name: 'Delivery Charges',
+      href: '/delivery-charges',
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7h11v9H3zM14 10h4l3 3v3h-7" />
+          <circle cx="7" cy="18" r="2" />
+          <circle cx="17" cy="18" r="2" />
+        </svg>
+      ),
+    },
+    {
       name: 'Add Custom Product',
       href: '/add-custom-product',
       icon: (
