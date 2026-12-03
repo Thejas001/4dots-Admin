@@ -113,9 +113,15 @@ export default function DeliveryChargesPage() {
         setLoading(true);
         const [, productsRes] = await Promise.all([loadConfig(), api.get<Product[]>('/api/products')]);
         setProducts(Array.isArray(productsRes.data) ? productsRes.data : []);
-      } catch (err) {
-        console.error('Failed to load delivery charges', err);
-        setMessage({ type: 'error', text: apiErrorMessage(err, 'Failed to load delivery charges') });
+      } catch (err: any) {
+        console.warn('Failed to load delivery charges', err);
+        const notDeployed = err?.response?.status === 404 && err?.config?.url === DELIVERY_CHARGES;
+        setMessage({
+          type: 'error',
+          text: notDeployed
+            ? `Delivery charge settings are not available on this API yet (${api.defaults.baseURL}). Deploy the API version with the delivery-charge endpoints, or point NEXT_PUBLIC_API_BASE_URL at an API that has them.`
+            : apiErrorMessage(err, 'Failed to load delivery charges'),
+        });
       } finally {
         setLoading(false);
       }
