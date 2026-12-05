@@ -2,7 +2,7 @@
 export const API_CONFIG = {
   // Base URL for the API - change this to switch between environments
   // Set NEXT_PUBLIC_API_BASE_URL (e.g. in .env.local) to point at another API; defaults to production.
-  BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || 'https://fourdotsapp.azurewebsites.net',
+  BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || 'https://fourdotsapp-prod.azurewebsites.net',
 
   
   // API endpoints
